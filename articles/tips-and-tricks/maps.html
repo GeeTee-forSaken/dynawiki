@@ -85,7 +85,7 @@
             border: 3px solid transparent;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             background-color: #e0e0e0;
-            position: relative; /* Allows text absolute positioning inside thumbnail */
+            position: relative;
         }
 
         .carousel-item img {
@@ -95,7 +95,6 @@
             pointer-events: none;
         }
 
-        /* Highlighted / Active State for Carousel Item */
         .carousel-item.active {
             opacity: 1;
             transform: scale(1.05);
@@ -109,10 +108,11 @@
             background-color: #ffffff;
             border: 1px solid #ddd;
             border-radius: 12px;
-            padding: 2.5rem;
+            padding: 0;
             margin-bottom: 3rem;
             box-shadow: 0 6px 18px rgba(0,0,0,0.06);
             animation: fadeIn 0.4s ease-in-out;
+            overflow: hidden;
         }
 
         @keyframes fadeIn {
@@ -120,26 +120,61 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .map-title {
-            text-align: left;
-            font-size: 2rem;
-            margin-top: 0;
-            margin-bottom: 2rem;
-            color: #111;
-        }
-
         .map-main-img {
             display: block;
             width: 100%;
-            height: auto;
+            height: clamp(190px, 28vw, 340px);
             object-fit: cover;
+            object-position: center 35%;
         }
 
-        /* --- Content Row Variations --- */
-        .content-row {
-            display: flex;
+        .map-banner {
+            position: relative;
+            isolation: isolate;
+            background: #fff;
+        }
+
+        .map-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(to bottom, transparent 38%, rgba(255, 255, 255, 0.45) 66%, #fff 100%);
+            pointer-events: none;
+        }
+
+        .map-banner-title {
+            position: absolute;
+            z-index: 2;
+            top: 1.5rem;
+            left: 2.5rem;
+            margin: 0;
+            color: #fff;
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+        }
+
+        .map-details {
+            padding: 0 2.5rem 2.5rem;
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
             align-items: center;
             gap: 2rem;
+        }
+
+        .map-analysis {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+            align-items: stretch;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Content Row & Sections Styling --- */
+        .content-row {
             margin-bottom: 2rem;
         }
 
@@ -147,26 +182,221 @@
             margin-bottom: 0;
         }
 
+        .swot-row {
+            padding: 1rem 1.25rem;
+            border-left: 4px solid #8c32d2;
+            border-radius: 0 8px 8px 0;
+            background: #faf7fd;
+        }
+
+        .swot-row .map-subheading {
+            margin-top: 0;
+        }
+
         .content-text {
-            flex: 1;
             font-size: 1rem;
             line-height: 1.6;
             color: #444;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .map-subheading {
+            font-size: 1.4rem;
+            color: #8c32d2;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Pentagon SVG Radar Chart Styles --- */
+        .radar-chart-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #faf7fd;
+            border: 1px solid #e2d1f5;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 0;
+            box-shadow: inset 0 0 10px rgba(140, 50, 210, 0.03);
+            justify-content: center;
+        }
+
+        .radar-chart-wrapper .chart-title {
+            font-size: 1.2rem;
+            color: #8c32d2;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .radar-svg {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            overflow: visible;
+        }
+
+        .radar-grid {
+            fill: none;
+            stroke: #d4b5f0;
+            stroke-dasharray: 4 2;
+            stroke-width: 1;
+        }
+
+        .radar-axis {
+            stroke: #c299ec;
+            stroke-width: 1;
+        }
+
+        .radar-polygon {
+            fill: rgba(140, 50, 210, 0.25);
+            stroke: #8c32d2;
+            stroke-width: 2.5;
+            stroke-linejoin: round;
+        }
+
+        .radar-point {
+            fill: #8c32d2;
+            stroke: #ffffff;
+            stroke-width: 2;
+        }
+
+        .radar-label {
+            font-size: 12px;
+            fill: #444444;
+            text-anchor: middle;
+            dominant-baseline: middle;
+        }
+
+        .chart-items {
+            width: 100%;
+            margin-top: 1rem;
+            padding-top: 0.9rem;
+            border-top: 1px solid #e2d1f5;
+        }
+
+        .chart-items-title {
+            margin: 0 0 0.75rem;
+            color: #7025ad;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .item-slot-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.65rem;
+            max-width: 270px;
+            margin: 0 auto;
+        }
+
+        .item-slot {
+            display: grid;
+            justify-items: center;
+            gap: 0.35rem;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .item-slot-circle {
+            width: 100%;
+            max-width: 72px;
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 2px dashed #c299ec;
+            border-radius: 50%;
+            background: #fff;
+            color: #8c32d2;
+            font-size: 1.4rem;
+        }
+
+        .item-slot-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-slot-label {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            color: #51475b;
+            font-size: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .rating-key {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem 1.25rem;
             margin: 0;
+            padding: 1rem 1.25rem;
+            border: 1px solid #e2d1f5;
+            border-radius: 10px;
+            background: #faf7fd;
+        }
+
+        .rating-key abbr {
+            color: #7025ad;
+            font-weight: 700;
+            text-decoration: underline dotted;
+            text-underline-offset: 3px;
+            cursor: help;
+        }
+
+        .rating-tooltip {
+            position: fixed;
+            z-index: 1000;
+            display: none;
+            width: min(280px, calc(100vw - 24px));
+            padding: 0.85rem 1rem;
+            border: 1px solid #d4b5f0;
+            border-radius: 10px;
+            background: #241333;
+            color: #fff;
+            box-shadow: 0 10px 28px rgba(31, 12, 46, 0.28);
+            pointer-events: none;
+        }
+
+        .rating-tooltip.visible {
+            display: block;
+        }
+
+        .rating-tooltip strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: #e0c2ff;
+            font-size: 1rem;
+        }
+
+        .rating-tooltip p {
+            margin: 0;
+            color: #f3ebfa;
+            font-size: 0.9rem;
+            line-height: 1.45;
         }
 
         /* --- Responsive Layout --- */
         @media (max-width: 768px) {
-            .content-row {
-                flex-direction: column;
-            }
             .carousel-item {
                 flex: 0 0 220px;
                 height: 140px;
             }
+            .map-details {
+                padding: 0 1.25rem 1.5rem;
+            }
+            .about-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .map-analysis {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .map-banner-title {
+                top: 1rem;
+                left: 1.25rem;
+            }
         }
 
-        /* --- Image Container with Overlay --- */
         .image-container {
             position: relative;
             width: 100%;
@@ -177,7 +407,6 @@
             background-color: #e0e0e0;
         }
 
-        /* --- Overlay Text Styling (Main & Thumbnails) --- */
         .image-overlay-text {
             position: absolute;
             bottom: 0;
@@ -190,7 +419,6 @@
             text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
         }
 
-        /* Smaller text font adjustment specifically for carousel thumbnail cards */
         .carousel-item .image-overlay-text {
             font-size: 1.1rem;
             padding: 0.75rem 1rem;
@@ -200,6 +428,10 @@
 <body>
 
     <div class="page-overlay" id="page-overlay"></div>
+    <div class="rating-tooltip" id="rating-tooltip" role="tooltip" aria-hidden="true">
+        <strong id="rating-tooltip-term"></strong>
+        <p id="rating-tooltip-description"></p>
+    </div>
 
     <!-- Navigation -->
     <nav class="navbar minecraft-five">
@@ -228,10 +460,22 @@
         
         <!-- 1. About this page -->
         <section id="about">
-            <h2 class="section-title minecraft-ten">About this page</h2>
-            <p class="minecraft-five" style="margin-bottom: 3rem; line-height: 1.6; color: #444;">
-                Welcome to the Maps directory. This page serves as a comprehensive guide to all battlegrounds available in the game. Here you will find detailed overviews of layouts, strategic chokepoints, and environmental hazards to help you master the terrain[cite: 1].
-            </p>
+            <div class="about-layout">
+                <div class="about-copy">
+                    <h2 class="section-title minecraft-ten">About this page</h2>
+                    <p class="minecraft-five" style="margin-bottom: 2rem; line-height: 1.6; color: #444;">
+                        Browse each map’s layout and compare its ratings. The radar uses a 1–5 scale. Quest Progression (QST) is the average of 4-minute survival, block destruction, and sticking. Hover over a category abbreviation to see what it means. The displayed map scores are draft estimates.
+                    </p>
+                    <div class="rating-key minecraft-five" aria-label="Rating category abbreviations">
+                        <abbr tabindex="0" data-rating-term="Mobility" data-rating-description="How easily the map can be navigated." aria-label="MOB: Mobility">MOB</abbr>
+                        <abbr tabindex="0" data-rating-term="Destruction" data-rating-description="How easily explosions break up the map." aria-label="DES: Destruction">DES</abbr>
+                        <abbr tabindex="0" data-rating-term="Complexity" data-rating-description="How difficult the map gimmick is to understand." aria-label="CPX: Complexity">CPX</abbr>
+                        <abbr tabindex="0" data-rating-term="Block Utility" data-rating-description="How many useful blocks the map drops when destroyed." aria-label="BLK: Block Utility">BLK</abbr>
+                        <abbr tabindex="0" data-rating-term="Quest Progression" data-rating-description="Average progress for 4-minute survival, block destruction, and sticking." aria-label="QST: Quest Progression">QST</abbr>
+                    </div>
+                </div>
+                <div id="about-radar-display" aria-live="polite"></div>
+            </div>
         </section>
 
         <!-- 2. Horizontal Scrollable Map Gallery -->
@@ -256,18 +500,78 @@
                     </div>
                     <!-- Map 4 Thumbnail -->
                     <div class="carousel-item" data-map="bestwalls">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/bestwalls.png" alt="Bestwalls Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Bestwalls</h3>
+                    </div>
+                    <!-- Map 5 Thumbnail -->
+                    <div class="carousel-item" data-map="bombardment">
                         <img src="../../resources/image/articles/tips-and-tricks/map/bombardment.png" alt="Bombardment Thumbnail">
                         <h3 class="image-overlay-text minecraft-ten">Bombardment</h3>
                     </div>
-                    <!-- Map 5 Thumbnail -->
+                    <!-- Map 6 Thumbnail -->
                     <div class="carousel-item" data-map="cauldron">
                         <img src="../../resources/image/articles/tips-and-tricks/map/cauldron.png" alt="Cauldron Thumbnail">
                         <h3 class="image-overlay-text minecraft-ten">Cauldron</h3>
                     </div>
-                    <!-- Map 6 Thumbnail -->
+                    <!-- Map 7 Thumbnail -->
                     <div class="carousel-item" data-map="chessboard">
                         <img src="../../resources/image/articles/tips-and-tricks/map/chessboard.png" alt="Chessboard Thumbnail">
                         <h3 class="image-overlay-text minecraft-ten">Chessboard</h3>
+                    </div>
+                    <!-- Map 8 Thumbnail -->
+                    <div class="carousel-item" data-map="darumaotoshi">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/darumaotoshi.png" alt="Darumaotoshi Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Darumaotoshi</h3>
+                    </div>
+                    <!-- Map 9 Thumbnail -->
+                    <div class="carousel-item" data-map="domino">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/domino.png" alt="Domino Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Domino</h3>
+                    </div>
+                    <!-- Map 10 Thumbnail -->
+                    <div class="carousel-item" data-map="dsl">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/dsl.png" alt="Dsl Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Dsl</h3>
+                    </div>
+                    <!-- Map 11 Thumbnail -->
+                    <div class="carousel-item" data-map="jenga">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/jenga.png" alt="Jenga Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Jenga</h3>
+                    </div>
+                    <!-- Map 12 Thumbnail -->
+                    <div class="carousel-item" data-map="jigsaw">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/jigsaw.png" alt="Jigsaw Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Jigsaw</h3>
+                    </div>
+                    <!-- Map 13 Thumbnail -->
+                    <div class="carousel-item" data-map="loons">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/loons.png" alt="Loons Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Loons</h3>
+                    </div>
+                    <!-- Map 14 Thumbnail -->
+                    <div class="carousel-item" data-map="slalom">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/slalom.png" alt="Slalom Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Slalom</h3>
+                    </div>
+                    <!-- Map 15 Thumbnail -->
+                    <div class="carousel-item" data-map="strike">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/strike.png" alt="Strike Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Strike</h3>
+                    </div>
+                    <!-- Map 16 Thumbnail -->
+                    <div class="carousel-item" data-map="thunderstorm">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/thunderstorm.png" alt="Thunderstorm Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Thunderstorm</h3>
+                    </div>
+                    <!-- Map 17 Thumbnail -->
+                    <div class="carousel-item" data-map="wickerman">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/wickerman.png" alt="Wickerman Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Wickerman</h3>
+                    </div>
+                    <!-- Map 18 Thumbnail -->
+                    <div class="carousel-item" data-map="xoxo">
+                        <img src="../../resources/image/articles/tips-and-tricks/map/xoxo.png" alt="Xoxo Thumbnail">
+                        <h3 class="image-overlay-text minecraft-ten">Xoxo</h3>
                     </div>
                 </div>
             </div>
@@ -276,24 +580,14 @@
         <!-- 3. Dynamic Map Content Box Display Area -->
         <div class="map-box" id="active-map-box">
             <div id="map-content-display">
-                <!-- Default content populated initially -->
-                <div class="image-container">
-                    <img src="../../resources/image/articles/tips-and-tricks/map/anchored.png" alt="Anchored Main View" class="map-main-img">
-                    <h3 class="image-overlay-text minecraft-ten">Anchored</h3>
-                </div>
-
-                <div class="content-row">
-                    <p class="content-text minecraft-five">
-                        <strong>Overview:</strong> Welcome to Anchored. Master the layout, utilize strategic chokepoints, and navigate environmental hazards carefully[cite: 1].
-                    </p>
-                </div>
+                <!-- Default content populated initially via JavaScript -->
             </div>
         </div>
 
     </main>
 
     <footer class="footer minecraft-five">
-        <p>A fanmade website for fun. &copy; 2026 by GeeTee_forSaken[cite: 1]</p>
+        <p>A fanmade website for fun. &copy; 2026 by GeeTee_forSaken</p>
     </footer>
 
     <script>
@@ -310,68 +604,232 @@
         menuToggle.addEventListener('click', toggleMenu);
         pageOverlay.addEventListener('click', toggleMenu);
 
-        // --- Interactive Carousel & Dynamic Content Switcher ---
+        // --- Radar (Pentagonal) Chart SVG Generator ---
+        function getItemSlotsHTML(items = [], heading = "Useful Items") {
+            const slots = Array.isArray(items) ? items.slice(0, 3) : [];
+            while (slots.length < 3) slots.push(null);
+
+            return `
+                <div class="chart-items">
+                    <h4 class="chart-items-title minecraft-ten">${heading}</h4>
+                    <div class="item-slot-list">
+                        ${slots.map(item => `
+                            <div class="item-slot">
+                                <div class="item-slot-circle">
+                                    ${item && item.src ? `<img src="${item.src}" alt="${item.alt || item.label || 'Useful item'}" loading="lazy">` : '<span aria-hidden="true">+</span>'}
+                                </div>
+                                ${item && item.label ? `<span class="item-slot-label minecraft-five">${item.label}</span>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function getRadarSvgHTML(stats, mapTitle, items = [], itemHeading = "Useful Items") {
+            const categories = [
+                { abbreviation: "MOB", name: "Mobility", description: "How easily the map can be navigated." },
+                { abbreviation: "DES", name: "Destruction", description: "How easily explosions break up the map." },
+                { abbreviation: "CPX", name: "Complexity", description: "How difficult the map gimmick is to understand." },
+                { abbreviation: "BLK", name: "Block Utility", description: "How many useful blocks the map drops when destroyed." },
+                { abbreviation: "QST", name: "Quest Progression", description: "Average progress for survival, block destruction, and sticking." }
+            ];
+            const size = 300;
+            const center = size / 2;
+            const radius = 100;
+            const total = categories.length;
+
+            // Generate pentagon grid levels
+            let gridPolygons = '';
+            [0.25, 0.5, 0.75, 1.0].forEach(level => {
+                let pts = [];
+                for (let i = 0; i < total; i++) {
+                    const angle = (Math.PI * 2 / total) * i - Math.PI / 2;
+                    const x = center + radius * level * Math.cos(angle);
+                    const y = center + radius * level * Math.sin(angle);
+                    pts.push(`${x},${y}`);
+                }
+                gridPolygons += `<polygon points="${pts.join(' ')}" class="radar-grid" />`;
+            });
+
+            // Axis lines and labels
+            let axisLines = '';
+            let labelsHTML = '';
+            for (let i = 0; i < total; i++) {
+                const angle = (Math.PI * 2 / total) * i - Math.PI / 2;
+                const x = center + radius * Math.cos(angle);
+                const y = center + radius * Math.sin(angle);
+                axisLines += `<line x1="${center}" y1="${center}" x2="${x}" y2="${y}" class="radar-axis" />`;
+
+                // Offset labels for readability
+                const labelRadius = radius + 22;
+                const lx = center + labelRadius * Math.cos(angle);
+                const ly = center + labelRadius * Math.sin(angle);
+                labelsHTML += `<text x="${lx}" y="${ly}" class="radar-label minecraft-five" tabindex="0" role="term" aria-label="${categories[i].abbreviation}: ${categories[i].name}" data-rating-term="${categories[i].name}" data-rating-description="${categories[i].description}" style="cursor: help">${categories[i].abbreviation}</text>`;
+            }
+
+            // Leave the explanatory chart empty; draw scores only when map data is provided.
+            let plotHTML = '';
+            if (Array.isArray(stats)) {
+                const dataPoints = [];
+                let circlesHTML = '';
+                for (let i = 0; i < total; i++) {
+                    const val = stats[i] ?? 0;
+                    const angle = (Math.PI * 2 / total) * i - Math.PI / 2;
+                    const x = center + radius * val * Math.cos(angle);
+                    const y = center + radius * val * Math.sin(angle);
+                    dataPoints.push(`${x},${y}`);
+                    circlesHTML += `<circle cx="${x}" cy="${y}" r="4" class="radar-point" />`;
+                }
+                plotHTML = `<polygon points="${dataPoints.join(' ')}" class="radar-polygon" />${circlesHTML}`;
+            }
+
+            const chartTitle = stats ? `${mapTitle} Ratings (1–5)` : 'Rating Guide';
+
+            return `
+                <div class="radar-chart-wrapper">
+                    <div class="chart-title minecraft-ten">${chartTitle}</div>
+                    <svg viewBox="0 0 300 300" class="radar-svg" role="group" aria-label="Map ratings. Focus a vertex abbreviation to see its definition.">
+                        ${gridPolygons}
+                        ${axisLines}
+                        ${plotHTML}
+                        ${labelsHTML}
+                    </svg>
+                    ${getItemSlotsHTML(items, itemHeading)}
+                </div>
+            `;
+        }
+
+        // Helper to construct complete map section HTML
+        function buildMapHTML(key, title, stats, overviewText, strengthText, weaknessText, opportunityText, items) {
+            return `
+                <div class="map-banner">
+                    <img src="../../resources/image/articles/tips-and-tricks/map/${key}.png" alt="${title} Main View" class="map-main-img">
+                    <h2 class="map-banner-title minecraft-ten">${title}</h2>
+                </div>
+                <div class="map-details">
+                    <div class="map-analysis">
+                        <div class="content-row swot-row overview-row">
+                            <h3 class="map-subheading minecraft-ten">Map Overview</h3>
+                            <p class="content-text minecraft-five">${overviewText}</p>
+                        </div>
+                        ${getRadarSvgHTML(stats, title, items)}
+                    </div>
+                    <div class="content-row swot-row">
+                        <h3 class="map-subheading minecraft-ten">Strength</h3>
+                        <p class="content-text minecraft-five">${strengthText}</p>
+                    </div>
+                    <div class="content-row swot-row">
+                        <h3 class="map-subheading minecraft-ten">Weakness</h3>
+                        <p class="content-text minecraft-five">${weaknessText}</p>
+                    </div>
+                    <div class="content-row swot-row">
+                        <h3 class="map-subheading minecraft-ten">Opportunity</h3>
+                        <p class="content-text minecraft-five">${opportunityText}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Map descriptions are loaded from a separate JSON file for easier editing.
+        const mapData = {};
+
+        async function loadMapData() {
+            try {
+                const response = await fetch("../../resources/data/maps.json");
+                if (!response.ok) throw new Error("Unable to load map data");
+                const records = await response.json();
+
+                Object.entries(records).forEach(([key, map]) => {
+                    mapData[key] = buildMapHTML(
+                        key,
+                        map.title,
+                        map.stats,
+                        map.overview,
+                        map.strength,
+                        map.weakness,
+                        map.opportunity,
+                        map.items
+                    );
+                });
+
+                renderSelectedMap("anchored");
+            } catch (error) {
+                contentDisplay.innerHTML = '<p class="content-text minecraft-five">Map details could not be loaded. Open this page through a local web server so its data file can be fetched.</p>';
+            }
+        }
+
         const carouselContainer = document.getElementById('carousel-container');
         const carouselItems = document.querySelectorAll('.carousel-item');
         const contentDisplay = document.getElementById('map-content-display');
+        const aboutRadarDisplay = document.getElementById('about-radar-display');
+        aboutRadarDisplay.innerHTML = getRadarSvgHTML(null, null, [], "Item Examples");
+        const ratingTooltip = document.getElementById('rating-tooltip');
+        const ratingTooltipTerm = document.getElementById('rating-tooltip-term');
+        const ratingTooltipDescription = document.getElementById('rating-tooltip-description');
+        let tooltipTrigger = null;
 
-        // Map data registry including thumbnails with text overlays
-        const mapData = {
-            "anchored": `
-                <div class="image-container">
-                    <img src="../../resources/image/articles/tips-and-tricks/map/anchored.png" alt="Anchored Main View" class="map-main-img">
-                    <h3 class="image-overlay-text minecraft-ten">Anchored</h3>
-                </div>
-                <div class="content-row">
-                    <p class="content-text minecraft-five"><strong>Overview:</strong> Welcome to Anchored. Master the layout, utilize strategic chokepoints, and navigate environmental hazards carefully[cite: 1].</p>
-                </div>
-            `,
-            "armada": `
-                <div class="image-container">
-                    <img src="../../resources/image/articles/tips-and-tricks/map/armada.png" alt="Armada Main View" class="map-main-img">
-                    <h3 class="image-overlay-text minecraft-ten">Armada</h3>
-                </div>
-                <div class="content-row">
-                    <p class="content-text minecraft-five"><strong>Overview:</strong> This is the layout for Armada. Plan your movements and team positioning around the naval-themed terrain[cite: 1].</p>
-                </div>
-            `,
-            "battlement": `
-                <div class="image-container">
-                    <img src="../../resources/image/articles/tips-and-tricks/map/battlement.png" alt="Battlement Main View" class="map-main-img">
-                    <h3 class="image-overlay-text minecraft-ten">Battlement</h3>
-                </div>
-                <div class="content-row">
-                    <p class="content-text minecraft-five"><strong>Overview:</strong> Battlement features secure walls and open pathways ideal for defensive play and explosive tactics[cite: 1].</p>
-                </div>
-            `,
-            "bestwalls": `
-                <div class="image-container">
-                    <img src="../../resources/image/articles/tips-and-tricks/map/bombardment.png" alt="Bombardment Main View" class="map-main-img">
-                    <h3 class="image-overlay-text minecraft-ten">Bombardment</h3>
-                </div>
-                <div class="content-row">
-                    <p class="content-text minecraft-five"><strong>Overview:</strong> The map consists of a layer of solid blocks on the bottom levels, followed by hidden TNT midway through the map[cite: 1].</p>
-                </div>
-            `,
-            "cauldron": `
-                <div class="image-container">
-                    <img src="../../resources/image/articles/tips-and-tricks/map/cauldron.png" alt="Cauldron Main View" class="map-main-img">
-                    <h3 class="image-overlay-text minecraft-ten">Cauldron</h3>
-                </div>
-                <div class="content-row">
-                    <p class="content-text minecraft-five"><strong>Overview:</strong> Dive into the depths of Cauldron where quick reflexes and careful positioning keep you out of danger[cite: 1].</p>
-                </div>
-            `,
-            "chessboard": `
-                <div class="image-container">
-                    <img src="../../resources/image/articles/tips-and-tricks/map/chessboard.png" alt="Chessboard Main View" class="map-main-img">
-                    <h3 class="image-overlay-text minecraft-ten">Chessboard</h3>
-                </div>
-                <div class="content-row">
-                    <p class="content-text minecraft-five"><strong>Overview:</strong> Chessboard requires tactical thinking, structured maneuvers, and precise explosive placement[cite: 1].</p>
-                </div>
-            `
-        };
+        function hideRatingTooltip() {
+            if (tooltipTrigger) {
+                tooltipTrigger.removeAttribute('aria-describedby');
+                tooltipTrigger = null;
+            }
+            ratingTooltip.classList.remove('visible');
+            ratingTooltip.setAttribute('aria-hidden', 'true');
+        }
+
+        function showRatingTooltip(trigger) {
+            const term = trigger.dataset.ratingTerm;
+            const description = trigger.dataset.ratingDescription;
+            if (!term || !description) return;
+
+            if (tooltipTrigger && tooltipTrigger !== trigger) {
+                tooltipTrigger.removeAttribute('aria-describedby');
+            }
+            tooltipTrigger = trigger;
+            ratingTooltipTerm.textContent = term;
+            ratingTooltipDescription.textContent = description;
+            ratingTooltip.classList.add('visible');
+            ratingTooltip.setAttribute('aria-hidden', 'false');
+            trigger.setAttribute('aria-describedby', 'rating-tooltip');
+
+            const triggerRect = trigger.getBoundingClientRect();
+            const tooltipRect = ratingTooltip.getBoundingClientRect();
+            const left = Math.min(window.innerWidth - tooltipRect.width - 12,
+                Math.max(12, triggerRect.left + triggerRect.width / 2 - tooltipRect.width / 2));
+            const above = triggerRect.top - tooltipRect.height - 10;
+            const top = above >= 12 ? above : Math.min(window.innerHeight - tooltipRect.height - 12, triggerRect.bottom + 10);
+            ratingTooltip.style.left = `${left}px`;
+            ratingTooltip.style.top = `${Math.max(12, top)}px`;
+        }
+
+        document.addEventListener('mouseover', event => {
+            const trigger = event.target.closest('[data-rating-term]');
+            if (trigger) showRatingTooltip(trigger);
+        });
+
+        document.addEventListener('mouseout', event => {
+            const trigger = event.target.closest('[data-rating-term]');
+            if (trigger && !trigger.contains(event.relatedTarget)) hideRatingTooltip();
+        });
+
+        document.addEventListener('focusin', event => {
+            const trigger = event.target.closest('[data-rating-term]');
+            if (trigger) showRatingTooltip(trigger);
+        });
+
+        document.addEventListener('focusout', event => {
+            const trigger = event.target.closest('[data-rating-term]');
+            if (trigger && !trigger.contains(event.relatedTarget)) hideRatingTooltip();
+        });
+
+        window.addEventListener('scroll', hideRatingTooltip, true);
+
+        function renderSelectedMap(mapKey) {
+            if (!mapData[mapKey]) return;
+            hideRatingTooltip();
+            contentDisplay.innerHTML = mapData[mapKey];
+        }
 
         function updateActiveMap(selectedItem) {
             carouselItems.forEach(item => item.classList.remove('active'));
@@ -379,7 +837,7 @@
 
             const mapKey = selectedItem.getAttribute('data-map');
             if (mapData[mapKey]) {
-                contentDisplay.innerHTML = mapData[mapKey];
+                renderSelectedMap(mapKey);
             }
 
             selectedItem.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -414,10 +872,12 @@
                 closestItem.classList.add('active');
                 const mapKey = closestItem.getAttribute('data-map');
                 if (mapData[mapKey]) {
-                    contentDisplay.innerHTML = mapData[mapKey];
+                    renderSelectedMap(mapKey);
                 }
             }
         });
+
+        loadMapData();
     </script>
 </body>
 </html>

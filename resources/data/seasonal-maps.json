@@ -1,0 +1,11 @@
+{
+  "xoxo": {
+    "title": "Xoxo",
+    "stats": [0.7, 0.8, 0.6, 0.6, 0.6],
+    "overview": "Xoxo features crossed pathways and intersecting grid nodes that dictate fast-paced encounters.",
+    "strength": "Dominate the central intersection junctions to control cross-map movement.",
+    "weakness": "Check all four intersecting directions before crossing open nodal points.",
+    "opportunity": "Complete corner-to-corner traversal objectives while enemy traffic is diverted.",
+    "items": []
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "anchored": {
+    "title": "Anchored",
+    "stats": [0.6, 0.8, 0.7, 0.5, 0.6],
+    "overview": "Welcome to Anchored. Master the layout, utilize strategic chokepoints, and navigate environmental hazards carefully.",
+    "strength": "Push forward using high ground channels and coordinate rapid pressure on enemy positions to secure control of central zones.",
+    "weakness": "Keep an eye on open sightlines and maintain defensive cover to avoid being picked off by long-range angles.",
+    "opportunity": "Focus on completing objective milestones early in the match before the tempo accelerates and secure side paths for safe progression.",
+    "items": []
+  },
+  "armada": {
+    "title": "Armada",
+    "stats": [0.7, 0.6, 0.8, 0.6, 0.5],
+    "overview": "This is the layout for Armada. Plan your movements and team positioning around the naval-themed terrain.",
+    "strength": "Exploit deck-to-deck pathways to flank opposing forces and disrupt their defensive setups.",
+    "weakness": "Watch your footing near open drops into the water and utilize inner cabins for safe retreats.",
+    "opportunity": "Prioritize collecting items along the main deck while avoiding congested bottleneck areas.",
+    "items": []
+  },
+  "battlement": {
+    "title": "Battlement",
+    "stats": [0.5, 0.9, 0.9, 0.4, 0.7],
+    "overview": "Battlement features secure walls and open pathways ideal for defensive play and explosive tactics.",
+    "strength": "Breach wall structures efficiently to catch defenders off guard and clear out inner ramparts.",
+    "weakness": "Stay behind reinforced parapets when under heavy fire and avoid lingering in open courtyards.",
+    "opportunity": "Complete secure collection tasks within protected zones to minimize unexpected disruptions.",
+    "items": []
+  },
+  "bestwalls": {
+    "title": "Bestwalls",
+    "stats": [0.6, 0.7, 0.8, 0.5, 0.4],
+    "overview": "Bestwalls highlights defensive architecture with thick partition walls dividing key player routes.",
+    "strength": "Coordinate synchronized pushes through multiple wall gaps to overwhelm opponent rotations.",
+    "weakness": "Maintain spatial awareness around partition corners to prevent surprise corner ambushes.",
+    "opportunity": "Map out the safest partition lanes to complete platform traversal objectives swiftly.",
+    "items": []
+  },
+  "bombardment": {
+    "title": "Bombardment",
+    "stats": [0.8, 0.5, 0.4, 0.7, 0.9],
+    "overview": "The map consists of a layer of solid blocks on the bottom levels, followed by hidden TNT midway through the map.",
+    "strength": "Trigger hidden traps intentionally to disrupt opponent positioning and open up routing paths.",
+    "weakness": "Move cautiously across unstable layers where explosive blocks can detonate unexpectedly.",
+    "opportunity": "Secure bottom-layer solid foundations early to safely finish objectives without surface explosions.",
+    "items": []
+  },
+  "cauldron": {
+    "title": "Cauldron",
+    "stats": [0.7, 0.8, 0.5, 0.6, 0.8],
+    "overview": "Dive into the depths of Cauldron where quick reflexes and careful positioning keep you out of danger.",
+    "strength": "Control the upper rim to rain down projectiles and pressure players trapped in the basin.",
+    "weakness": "Avoid getting trapped at the bottom center where escape routes are limited and exposed.",
+    "opportunity": "Complete rim-based interactions before descending into the high-risk central cauldron area.",
+    "items": []
+  },
+  "chessboard": {
+    "title": "Chessboard",
+    "stats": [0.5, 0.9, 0.6, 0.9, 0.5],
+    "overview": "Chessboard requires tactical thinking, structured maneuvers, and precise explosive placement.",
+    "strength": "Advance tile-by-tile methodically, securing square control to corner enemy players.",
+    "weakness": "Anticipate opponent line movements and maintain diagonal coverage to stay protected.",
+    "opportunity": "Focus on pattern-based tasks across designated board quadrants for efficient completion.",
+    "items": []
+  },
+  "darumaotoshi": {
+    "title": "Darumaotoshi",
+    "stats": [0.8, 0.6, 0.5, 0.8, 0.9],
+    "overview": "Darumaotoshi features vertically stacked layers that shift dynamically as matches progress.",
+    "strength": "Target the base layers to destabilize opponent elevations and force cascading falls.",
+    "weakness": "Keep track of your current vertical tier to avoid sudden drops into hazard zones.",
+    "opportunity": "Stay stable on middle tiers while completing objective goals to avoid layer shifts.",
+    "items": []
+  },
+  "domino": {
+    "title": "Domino",
+    "stats": [0.7, 0.7, 0.4, 0.7, 0.7],
+    "overview": "Domino consists of linear chain platforms where actions trigger sequential environmental changes.",
+    "strength": "Initiate domino triggers from afar to disrupt enemy routing ahead of time.",
+    "weakness": "Never linger on active chain links once a sequence has been set into motion.",
+    "opportunity": "Time your interactions carefully between activation pulses to fulfill goals safely.",
+    "items": []
+  },
+  "dsl": {
+    "title": "Dsl",
+    "stats": [0.9, 0.7, 0.5, 0.4, 0.7],
+    "overview": "Dsl offers rapid pacing with streamlined routing and intense close-quarters encounters.",
+    "strength": "Maintain relentless forward pressure to catch opponents before they establish positioning.",
+    "weakness": "Keep moving continuously and rely on quick dodge movements to stay alive.",
+    "opportunity": "Grab quick pickups along main corridors during transitions between fights.",
+    "items": []
+  },
+  "jenga": {
+    "title": "Jenga",
+    "stats": [0.6, 0.6, 0.5, 0.8, 0.9],
+    "overview": "Jenga tests structural integrity with interlocking blocks prone to collapse under pressure.",
+    "strength": "Pull critical support blocks from under enemies to cause catastrophic structure failures.",
+    "weakness": "Avoid standing on vibrating or visibly unstable blocks to prevent sudden falls.",
+    "opportunity": "Stick near stable core pillars while completing interaction tasks.",
+    "items": []
+  },
+  "jigsaw": {
+    "title": "Jigsaw",
+    "stats": [0.7, 0.6, 0.6, 0.9, 0.6],
+    "overview": "Jigsaw features interlocking puzzle pieces and sectional shifts that alter pathways.",
+    "strength": "Learn the puzzle rotations to anticipate where enemies will emerge after section shifts.",
+    "weakness": "Do not get caught bridging gaps during active puzzle transformations.",
+    "opportunity": "Align static puzzle corners to establish safe zones for objective work.",
+    "items": []
+  },
+  "loons": {
+    "title": "Loons",
+    "stats": [0.9, 0.5, 0.4, 0.6, 0.8],
+    "overview": "Loons presents whimsical, floating platform layouts requiring precise aerial movement.",
+    "strength": "Use air buffers and jump pads to execute soaring aerial attacks on rival players.",
+    "weakness": "Master your jump trajectories to avoid missing platforms and falling into the void.",
+    "opportunity": "Collect floating tokens along established aerial circuits for quick points.",
+    "items": []
+  },
+  "slalom": {
+    "title": "Slalom",
+    "stats": [0.9, 0.6, 0.5, 0.5, 0.6],
+    "overview": "Slalom is built around winding obstacle courses with sharp turns and speed gates.",
+    "strength": "Cut corners tightly and intercept opponents at hairpin turns.",
+    "weakness": "Manage your momentum carefully to avoid sliding past safe barriers into obstacles.",
+    "opportunity": "Hit every speed booster gate consistently to optimize your course completion time.",
+    "items": []
+  },
+  "strike": {
+    "title": "Strike",
+    "stats": [0.8, 0.8, 0.6, 0.4, 0.7],
+    "overview": "Strike focuses on direct engagement arenas with symmetrical lanes and rapid encounters.",
+    "strength": "Coordinate aggressive lane rushes to break through enemy lines immediately.",
+    "weakness": "Keep your shield up and stay close to teammates to fend off crossfire.",
+    "opportunity": "Secure central control zones quickly to fulfill active combat quests.",
+    "items": []
+  },
+  "thunderstorm": {
+    "title": "Thunderstorm",
+    "stats": [0.6, 0.7, 0.6, 0.7, 0.9],
+    "overview": "Thunderstorm incorporates high-voltage weather hazards and lightning strikes across open zones.",
+    "strength": "Force enemies into exposed weather channels during peak storm surges.",
+    "weakness": "Take shelter under solid overhangs when lightning warnings flash overhead.",
+    "opportunity": "Complete tasks during lulls between lightning strikes for safe progress.",
+    "items": []
+  },
+  "wickerman": {
+    "title": "Wickerman",
+    "stats": [0.6, 0.8, 0.6, 0.6, 0.8],
+    "overview": "Wickerman features rustic wooden structures, bonfire hazards, and intricate multi-tier scaffolding.",
+    "strength": "Control the central bonfire tower to dominate high ground angles and control access.",
+    "weakness": "Avoid open fire pits and maintain safe distances from burning wooden barriers.",
+    "opportunity": "Scavenge outer perimeter rings to gather quest items away from fiery central hazards.",
+    "items": []
+  },
+  "xoxo": {
+    "title": "Xoxo",
+    "stats": [0.7, 0.8, 0.6, 0.6, 0.6],
+    "overview": "Xoxo features crossed pathways and intersecting grid nodes that dictate fast-paced encounters.",
+    "strength": "Dominate the central intersection junctions to control cross-map movement.",
+    "weakness": "Check all four intersecting directions before crossing open nodal points.",
+    "opportunity": "Complete corner-to-corner traversal objectives while enemy traffic is diverted.",
+    "items": []
+  }
+}
