@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Chicken Air Strike",
+    "description": "An airdrop pickup used to call an attack against a target area.",
+    "category": "Consumable",
+    "color": "#84bdf4",
+    "image": "../../resources/image/articles/tips-and-tricks/item/chicken-air-strike.png"
+  },
+  {
+    "name": "Dynaball",
+    "description": "Explosive ammunition launched with the slingshot. It sticks to a player it hits before detonating.",
+    "category": "Projectile",
+    "color": "#f3a96d",
+    "image": "../../resources/image/articles/tips-and-tricks/item/dynaball.png"
+  },
+  {
+    "name": "Ladder",
+    "description": "A placeable climb aid for reaching or reconnecting different platform levels.",
+    "category": "Building Block",
+    "color": "#c69b5d",
+    "image": "../../resources/image/articles/tips-and-tricks/item/ladder.png"
+  },
+  {
+    "name": "Line Charge",
+    "description": "A drill-like charge that burrows into a block stack and weakens it.",
+    "category": "Projectile",
+    "color": "#a9d8e1",
+    "image": "../../resources/image/articles/tips-and-tricks/item/line-charge.png"
+  },
+  {
+    "name": "Jump Potion",
+    "description": "A potion pickup that temporarily improves jumping ability.",
+    "category": "Consumable",
+    "color": "#83cde8",
+    "image": "../../resources/image/articles/tips-and-tricks/item/potion-of-jump-boost.png"
+  },
+  {
+    "name": "Speed Potion",
+    "description": "A potion pickup that temporarily increases movement speed.",
+    "category": "Consumable",
+    "color": "#e58cb7",
+    "image": "../../resources/image/articles/tips-and-tricks/item/potion-of-speed.png"
+  },
+  {
+    "name": "Powder Bomb",
+    "description": "An explosive pickup for disrupting opponents and breaking terrain.",
+    "category": "Projectile",
+    "color": "#e2ae83",
+    "image": "../../resources/image/articles/tips-and-tricks/item/powder-bomb.png"
+  },
+  {
+    "name": "Repair Block",
+    "description": "A block used to repair and rebuild damaged parts of your platform.",
+    "category": "Building Block",
+    "color": "#9db9d2",
+    "image": "../../resources/image/articles/tips-and-tricks/item/repair-block.png"
+  },
+  {
+    "name": "Rocket Cannon",
+    "description": "A ranged pickup that launches rockets toward the opposing side.",
+    "category": "Consumable",
+    "color": "#efdb79",
+    "image": "../../resources/image/articles/tips-and-tricks/item/rocket-cannon.png"
+  },
+  {
+    "name": "Slime Block",
+    "description": "A bouncy block that can launch players upward when they land on it.",
+    "category": "Building Block",
+    "color": "#a8d388",
+    "image": "../../resources/image/articles/tips-and-tricks/item/slime-block.png"
+  },
+  {
+    "name": "Slingshot",
+    "description": "The launcher players use to send traps toward the opposing team.",
+    "category": "Weapon",
+    "color": "#d8c4ff",
+    "image": "../../resources/image/articles/tips-and-tricks/item/slingshot.png"
+  },
+  {
+    "name": "Spark of Levitation+",
+    "description": "A pickup that grants levitation to help with vertical movement.",
+    "category": "Consumable",
+    "color": "#d3c4f2",
+    "image": "../../resources/image/articles/tips-and-tricks/item/spark-of-levitation-plus.png"
+  },
+  {
+    "name": "Spawner o' Creepies",
+    "description": "A creature spawner pickup that adds pressure to the opposing platform.",
+    "category": "Spawner",
+    "color": "#8fc58c",
+    "image": "../../resources/image/articles/tips-and-tricks/item/spawner-o-creepies.png"
+  },
+  {
+    "name": "Spawner o' Skellys",
+    "description": "A creature spawner pickup that adds pressure to the opposing platform.",
+    "category": "Spawner",
+    "color": "#cbbfa8",
+    "image": "../../resources/image/articles/tips-and-tricks/item/spawner-o-skellys.png"
+  },
+  {
+    "name": "Spawner o' Zombos",
+    "description": "A creature spawner pickup that adds pressure to the opposing platform.",
+    "category": "Spawner",
+    "color": "#92b876",
+    "image": "../../resources/image/articles/tips-and-tricks/item/spawner-o-zombos.png"
+  },
+  {
+    "name": "TNT Drop",
+    "description": "Explosive ammunition used to damage platforms and threaten opponents.",
+    "category": "Consumable",
+    "color": "#ef9b91",
+    "image": "../../resources/image/articles/tips-and-tricks/item/tnt-drop.png"
+  }
+]
